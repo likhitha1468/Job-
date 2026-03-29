@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job &amp; Skill Opportunities for Women</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dark-mode.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav aria-label="Main navigation" id="main-nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">Women Opportunities</a>
+
+      <button class="hamburger" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#jobs">Job Listings</a></li>
+        <li><a href="#trainings">Training Programs</a></li>
+        <li><a href="#courses">Skill Courses</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <input
+          type="search"
+          id="search-input"
+          class="search-bar"
+          placeholder="Search jobs, courses, programs…"
+          aria-label="Search jobs, courses, programs"
+        />
+        <button id="dark-mode-toggle" class="btn-icon" aria-label="Toggle dark mode">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button id="login-btn" class="btn btn-primary">Login</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" aria-labelledby="hero-heading">
+      <div class="hero-content">
+        <h1 id="hero-heading">Unlock Your Potential.<br />Discover Opportunities Built for You.</h1>
+        <p class="hero-description">
+          Browse curated job listings, hands-on training programs, and skill-building courses
+          designed to help women thrive in every industry.
+        </p>
+        <a href="#jobs" class="btn btn-cta" id="cta-btn">Explore Opportunities</a>
+      </div>
+      <div class="hero-illustration" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 350" width="400" height="350" role="img" aria-label="Decorative illustration of a woman working">
+          <!-- Background circle -->
+          <circle cx="200" cy="175" r="160" fill="var(--color-accent-light)" opacity="0.3"/>
+          <!-- Body -->
+          <ellipse cx="200" cy="260" rx="60" ry="70" fill="var(--color-primary)"/>
+          <!-- Head -->
+          <circle cx="200" cy="140" r="45" fill="var(--color-skin)"/>
+          <!-- Hair -->
+          <ellipse cx="200" cy="110" rx="48" ry="30" fill="var(--color-hair)"/>
+          <!-- Laptop -->
+          <rect x="155" y="230" width="90" height="55" rx="4" fill="var(--color-secondary)"/>
+          <rect x="160" y="235" width="80" height="42" rx="2" fill="var(--color-bg)"/>
+          <!-- Stars / sparkles -->
+          <text x="310" y="100" font-size="24" fill="var(--color-accent)">✦</text>
+          <text x="80" y="130" font-size="16" fill="var(--color-accent)">✦</text>
+          <text x="330" y="200" font-size="12" fill="var(--color-primary)">✦</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Job Listings Section -->
+    <section id="jobs" aria-labelledby="jobs-heading">
+      <div class="section-inner">
+        <h2 id="jobs-heading">Job Listings</h2>
+        <div class="card-grid" id="jobs-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Training Programs Section -->
+    <section id="trainings" aria-labelledby="trainings-heading">
+      <div class="section-inner">
+        <h2 id="trainings-heading">Training Programs</h2>
+        <div class="card-grid" id="trainings-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Skill Courses Section -->
+    <section id="courses" aria-labelledby="courses-heading">
+      <div class="section-inner">
+        <h2 id="courses-heading">Skill Courses</h2>
+        <div class="category-filter" role="group" aria-label="Filter courses by category" id="category-filter">
+          <button class="filter-btn active" data-category="all">All</button>
+          <button class="filter-btn" data-category="Tech">Tech</button>
+          <button class="filter-btn" data-category="Business">Business</button>
+          <button class="filter-btn" data-category="Design">Design</button>
+          <button class="filter-btn" data-category="Health">Health</button>
+          <button class="filter-btn" data-category="Leadership">Leadership</button>
+        </div>
+        <div class="card-grid" id="courses-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Auth Modal -->
+  <dialog id="auth-modal" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <h2 id="modal-title" class="modal-title">Account</h2>
+      <button class="modal-close" aria-label="Close modal">&#x2715;</button>
+    </div>
+    <div class="modal-tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="login">Login</button>
+      <button role="tab" aria-selected="false" data-tab="signup">Sign Up</button>
+    </div>
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label for="login-email">Email address</label>
+        <input type="email" id="login-email" name="email" required autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" name="password" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Login</button>
+    </form>
+    <form id="signup-form" hidden novalidate>
+      <div class="form-group">
+        <label for="signup-name">Full name</label>
+        <input type="text" id="signup-name" name="name" required autocomplete="name" />
+      </div>
+      <div class="form-group">
+        <label for="signup-email">Email address</label>
+        <input type="email" id="signup-email" name="email" required autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="signup-password">Password</label>
+        <input type="password" id="signup-password" name="password" required autocomplete="new-password" />
+      </div>
+      <div class="form-group">
+        <label for="signup-confirm">Confirm password</label>
+        <input type="password" id="signup-confirm" name="confirm" required autocomplete="new-password" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Sign Up</button>
+    </form>
+  </dialog>
+
+  <!-- Notification Container -->
+  <div id="notification-container" aria-live="polite" aria-atomic="false"></div>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; <span id="footer-year"></span> Job &amp; Skill Opportunities for Women. All rights reserved.</p>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links" role="list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* ============================================================
+   dark-mode.css — Variable overrides for [data-theme="dark"]
+   ============================================================ */
+
+[data-theme="dark"] {
+  /* Color overrides */
+  --color-primary:       #a78bfa;   /* purple-400 — lighter for dark bg */
+  --color-primary-dark:  #7c3aed;   /* purple-600 */
+  --color-primary-light: #2e1065;   /* purple-950 */
+  --color-secondary:     #2dd4bf;   /* teal-400 */
+  --color-secondary-dark:#14b8a6;   /* teal-500 */
+  --color-accent:        #c4b5fd;   /* purple-300 */
+  --color-accent-light:  #4c1d95;   /* purple-900 */
+
+  /* Neutrals */
+  --color-bg:            #0f0f1a;
+  --color-bg-alt:        #1a1a2e;
+  --color-surface:       #1e1e30;
+  --color-border:        #2d2d45;
+  --color-text:          #f1f0ff;
+  --color-text-muted:    #9ca3af;
+
+  /* Shadows — slightly more visible on dark */
+  --shadow-sm:  0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md:  0 4px 6px rgba(0,0,0,0.4), 0 2px 4px rgba(0,0,0,0.3);
+  --shadow-lg:  0 10px 15px rgba(0,0,0,0.5), 0 4px 6px rgba(0,0,0,0.3);
+  --shadow-xl:  0 20px 25px rgba(0,0,0,0.5), 0 10px 10px rgba(0,0,0,0.3);
+}
+
+/* Dark mode: swap moon icon for sun icon via content trick */
+[data-theme="dark"] #dark-mode-toggle svg path {
+  d: path("M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z");
+}
+
+/* Ensure dialog backdrop is darker in dark mode */
+[data-theme="dark"] dialog#auth-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+/* Badge adjustments for dark mode */
+[data-theme="dark"] .badge {
+  background-color: var(--color-primary-light);
+  color: var(--color-accent);
+}
+
+[data-theme="dark"] .badge-teal {
+  background-color: #042f2e;
+  color: #2dd4bf;
+}
+
+/* Notification border accent in dark mode */
+[data-theme="dark"] .notification {
+  border-left-color: var(--color-accent);
+}
+
+/* Filter button active state in dark mode */
+[data-theme="dark"] .filter-btn.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #0f0f1a;
+}
